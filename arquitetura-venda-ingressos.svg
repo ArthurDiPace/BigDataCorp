@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="720" viewBox="0 0 1600 720">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L9,3 L0,6 Z" fill="#0D9488"/>
+    </marker>
+    <marker id="arrGray" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="#64748B"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="720" fill="#F8FAFC"/>
+
+  <!-- Title -->
+  <text x="48" y="42" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#1B2A4A">Rock in Rio Ticket Sales Architecture — Fair Queue + Atomic Inventory</text>
+  <text x="48" y="68" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#64748B">Limited stock under extreme concurrency · fairness by server-side FIFO · no oversell via atomic reservation</text>
+
+  <!-- Column labels -->
+  <g font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#0F766E">
+    <text x="70" y="110">1. Clients</text>
+    <text x="250" y="110">2. Edge</text>
+    <text x="470" y="110">3. Fair Access</text>
+    <text x="760" y="110">4. App Layer</text>
+    <text x="1060" y="110">5. Inventory Core</text>
+    <text x="1360" y="110">6. Async</text>
+  </g>
+
+  <!-- 1. Clients -->
+  <g filter="url(#shadow)">
+    <rect x="48" y="130" width="150" height="200" rx="10" fill="#EEF2FF" stroke="#1B2A4A" stroke-width="1.5"/>
+  </g>
+  <text x="123" y="175" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A4A">Users</text>
+  <text x="123" y="205" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Browsers</text>
+  <text x="123" y="228" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Mobile Apps</text>
+  <text x="123" y="270" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">massive</text>
+  <text x="123" y="288" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">concurrent load</text>
+
+  <!-- 2. Edge -->
+  <g filter="url(#shadow)">
+    <rect x="230" y="130" width="170" height="200" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+  </g>
+  <text x="315" y="175" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A4A">CDN + WAF</text>
+  <text x="315" y="210" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Static Assets</text>
+  <text x="315" y="240" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#475569">DDoS protection</text>
+  <text x="315" y="270" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">absorbs the spike</text>
+  <text x="315" y="288" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">before the core</text>
+
+  <!-- 3. Fair Access -->
+  <g filter="url(#shadow)">
+    <rect x="440" y="130" width="260" height="240" rx="10" fill="#ECFDF5" stroke="#0D9488" stroke-width="2.5"/>
+  </g>
+  <text x="570" y="160" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A4A">Fair Virtual Waiting Room</text>
+  <text x="460" y="195" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">1) Server-side Arrival Token</text>
+  <text x="478" y="214" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">FIFO by enqueue time</text>
+  <text x="460" y="245" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">2) Position &amp; ETA</text>
+  <text x="460" y="275" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">3) Batch Admission Control</text>
+  <text x="478" y="294" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">rate-limited slots</text>
+  <rect x="460" y="320" width="220" height="32" rx="6" fill="#D1FAE5" stroke="#0D9488" stroke-width="1"/>
+  <text x="570" y="340" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F766E">slow connection keeps place</text>
+
+  <!-- 4. App Layer -->
+  <g filter="url(#shadow)">
+    <rect x="740" y="130" width="230" height="48" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+  </g>
+  <text x="855" y="160" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1B2A4A">Load Balancer</text>
+
+  <g filter="url(#shadow)">
+    <rect x="740" y="198" width="230" height="70" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+  </g>
+  <text x="855" y="225" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1B2A4A">Checkout API</text>
+  <text x="855" y="248" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">stateless · autoscaled · idempotent</text>
+
+  <g filter="url(#shadow)">
+    <rect x="740" y="288" width="230" height="48" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+  </g>
+  <text x="855" y="318" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1B2A4A">Payment Orchestrator</text>
+
+  <g filter="url(#shadow)">
+    <rect x="740" y="356" width="230" height="48" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+  </g>
+  <text x="855" y="386" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1B2A4A">Notification Service</text>
+
+  <!-- vertical arrows app -->
+  <line x1="855" y1="178" x2="855" y2="194" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <line x1="855" y1="268" x2="855" y2="284" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <line x1="855" y1="336" x2="855" y2="352" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrGray)"/>
+
+  <!-- 5. Inventory -->
+  <g filter="url(#shadow)">
+    <rect x="1010" y="130" width="270" height="240" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+  </g>
+  <text x="1145" y="160" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1B2A4A">Inventory Reservation</text>
+  <text x="1030" y="195" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Atomic reserve / confirm / release</text>
+  <text x="1030" y="225" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Redis Atomic Counters + Lua</text>
+  <text x="1030" y="255" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">PostgreSQL — source of truth</text>
+  <text x="1030" y="285" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334155">Strong consistency on stock</text>
+  <rect x="1030" y="310" width="230" height="40" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1"/>
+  <text x="1145" y="328" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#B45309">No oversell</text>
+  <text x="1145" y="344" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#B45309">reserve before pay · TTL release</text>
+
+  <!-- 6. Async -->
+  <g filter="url(#shadow)">
+    <rect x="1320" y="130" width="230" height="55" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+  </g>
+  <text x="1435" y="155" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1B2A4A">Message Queue</text>
+  <text x="1435" y="173" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#64748B">Kafka / SQS</text>
+
+  <g filter="url(#shadow)">
+    <rect x="1320" y="205" width="230" height="48" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+  </g>
+  <text x="1435" y="235" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1B2A4A">Payment Provider</text>
+
+  <g filter="url(#shadow)">
+    <rect x="1320" y="273" width="230" height="48" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+  </g>
+  <text x="1435" y="303" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1B2A4A">Ticket Issuance</text>
+
+  <g filter="url(#shadow)">
+    <rect x="1320" y="341" width="230" height="48" rx="10" fill="#FFFFFF" stroke="#1B2A4A" stroke-width="1.5"/>
+  </g>
+  <text x="1435" y="371" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1B2A4A">Email / SMS</text>
+
+  <line x1="1435" y1="185" x2="1435" y2="201" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <line x1="1435" y1="253" x2="1435" y2="269" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrGray)"/>
+  <line x1="1435" y1="321" x2="1435" y2="337" stroke="#64748B" stroke-width="1.5" marker-end="url(#arrGray)"/>
+
+  <!-- Main flow arrows -->
+  <line x1="198" y1="230" x2="226" y2="230" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="400" y1="230" x2="436" y2="230" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="700" y1="200" x2="736" y2="200" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="970" y1="230" x2="1006" y2="230" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="1280" y1="200" x2="1316" y2="200" stroke="#0D9488" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <!-- Bottom observability -->
+  <rect x="48" y="460" width="1502" height="50" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="799" y="490" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#334155">Observability: Metrics · Tracing · Alerts　　|　　Circuit Breakers &amp; Backpressure</text>
+
+  <!-- Flow -->
+  <text x="48" y="550" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1B2A4A">Flow</text>
+  <text x="48" y="575" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#475569">Arrival → FIFO Token → Admission Slot → Atomic Reserve → Pay → Confirm → Ticket Issuance</text>
+
+  <!-- Principles -->
+  <text x="48" y="620" font-family="Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#1B2A4A">Principles</text>
+  <text x="48" y="645" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Fairness = server enqueue order (not network speed) · No oversell = reserve before pay with TTL · Scale edge + stateless APIs; inventory is the controlled bottleneck</text>
+</svg>
